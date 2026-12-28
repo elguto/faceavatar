@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1220" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' wss://0.peerjs.com; worker-src 'self' blob:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'"
+    />
+    <title>Controle • FaceAvatar</title>
+    <link rel="stylesheet" href="./styles/app.css" />
+    <script type="module" src="./phone.js"></script>
+  </head>
+  <body>
+    <main class="phone">
+      <header>
+        <a href="./index.html" class="brand"><i class="mark"></i>FaceAvatar</a
+        ><button id="help" class="icon" aria-label="Guia rápido">?</button>
+      </header>
+      <section class="tip" id="guide" hidden>
+        <b>Como começar</b>
+        <ol>
+          <li>Use o mesmo Wi-Fi do PC.</li>
+          <li>Confira o código e toque em Conectar.</li>
+          <li>Permita a câmera, olhe para a frente e calibre.</li>
+        </ol>
+        <button class="link" id="got">Entendi</button>
+      </section>
+      <div class="sensor">
+        <div class="metrics">
+          <strong id="state" role="status">Desconectado</strong><span id="fps">— FPS</span
+          ><span id="delay" title="Tempo de ida e volta">—</span>
+        </div>
+        <svg
+          id="indicator"
+          viewBox="0 0 96 96"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M27 10H17a7 7 0 0 0-7 7v10m59-17h10a7 7 0 0 1 7 7v10M10 69v10a7 7 0 0 0 7 7h10m42 0h10a7 7 0 0 0 7-7V69"
+          />
+          <rect x="25" y="22" width="46" height="52" rx="22" />
+          <path d="M39 41v4m18-4v4m-16 12q7 8 14 0" />
+        </svg>
+        <h1 id="faceState">Câmera desligada</h1>
+        <p class="muted">Só os movimentos vão para o PC.</p>
+      </div>
+      <div id="problem" class="alert" role="alert" hidden></div>
+      <div id="warning" class="alert" role="alert" hidden></div>
+      <div id="wake" class="alert" hidden></div>
+      <form id="join">
+        <label for="pin">Código do OBS</label>
+        <input
+          id="pin"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          maxlength="14"
+          aria-describedby="problem"
+        />
+        <button class="primary full" id="connect" type="submit">Conectar</button>
+      </form>
+      <div class="duo">
+        <button id="calibrate" disabled>Calibrar</button>
+        <button id="flip" disabled>Virar câmera</button>
+      </div>
+      <div id="feedback" class="tip" role="status" hidden></div>
+      <label for="gain">Sensibilidade <output id="gainOut"></output></label>
+      <input type="range" min=".5" max="2" step=".05" id="gain" value="1" />
+      <button id="stop" class="full" disabled>Parar</button>
+      <p class="muted footnote">
+        Mantenha a tela acesa e esta aba aberta. O tempo em ms mede ida e volta pela rede.
+      </p>
+      <details>
+        <summary>Privacidade da câmera</summary>
+        <p>
+          O MediaPipe analisa os quadros aqui. A página bloqueia o envio de métricas do modelo. O PeerJS
+          recebe informações para conectar os aparelhos. O canal direto leva números de movimento e
+          sincronização, sem imagem ou som.
+        </p>
+      </details>
+    </main>
+  </body>
+</html>

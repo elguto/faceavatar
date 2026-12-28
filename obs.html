@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' wss://0.peerjs.com blob:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'"
+    />
+    <title>Estúdio • FaceAvatar</title>
+    <link rel="stylesheet" href="./assets/fundos/cenas.css" />
+    <link rel="stylesheet" href="./styles/app.css" />
+    <script type="module" src="./obs.js"></script>
+  </head>
+  <body class="studio">
+    <div id="backdrop"></div>
+    <canvas id="scene" aria-label="Personagem 3D. Clique duas vezes para alternar o painel."></canvas>
+    <div id="controls" hidden>
+      <header class="monitor">
+        <div class="brand"><i class="mark"></i>FaceAvatar</div>
+        <div class="metrics">
+          <strong id="state" role="status">Iniciando…</strong><span id="fps">— FPS</span
+          ><span id="delay" title="Tempo de ida e volta">—</span>
+        </div>
+      </header>
+      <aside>
+        <header>
+          <h1>Estúdio</h1>
+          <button id="help" class="icon" aria-label="Guia rápido">?</button>
+        </header>
+        <section id="guide" class="tip" hidden>
+          <b>Primeiro acesso</b>
+          <ol>
+            <li>Carregue um VRM ou use o Nilo.</li>
+            <li>Leia o QR com o celular no mesmo Wi-Fi.</li>
+            <li>Oculte o painel antes de transmitir.</li>
+          </ol>
+          <button id="got" class="link">Entendi</button>
+        </section>
+        <div id="problem" class="alert" role="alert" hidden></div>
+        <div id="pageWarning" class="alert" role="alert" hidden></div>
+        <div id="warning" class="alert" role="alert" hidden></div>
+        <div id="fileAlert" class="alert" role="alert" hidden></div>
+        <div id="auto" class="alert" hidden></div>
+        <nav aria-label="Seções">
+          <button data-tab="avatar" aria-selected="true">Avatar</button>
+          <button data-tab="background" aria-selected="false">Fundo</button>
+          <button data-tab="settings" aria-selected="false">Ajustes</button>
+        </nav>
+        <section id="avatar">
+          <div class="identity">
+            <img id="thumb" alt="Miniatura do personagem" hidden /><b id="character">Carregando…</b
+            ><button id="sample" class="link">Usar Nilo</button>
+          </div>
+          <input type="file" id="vrm" accept=".vrm" hidden />
+          <button id="load" class="primary full">Carregar personagem</button>
+          <div class="row">
+            <input type="file" id="photo" accept="image/png,image/jpeg,image/webp" hidden />
+            <button id="addThumb" class="link">Adicionar miniatura 3×4</button
+            ><button class="link" id="delThumb" hidden>Remover</button>
+          </div>
+          <hr />
+          <h2>Parear celular</h2>
+          <div class="pair">
+            <canvas id="qr" width="140" height="140" aria-label="QR para abrir no celular"></canvas>
+            <div>
+              <span class="muted">Escaneie ou digite</span><strong id="code"></strong>
+              <button class="link" id="new">Gerar novo código</button>
+            </div>
+          </div>
+          <p class="muted">Use a mesma rede Wi-Fi. Mantenha este código em segredo.</p>
+        </section>
+        <section id="background" hidden>
+          <h2>Fundo da cena</h2>
+          <div class="tiles">
+            <button data-bg="clear"><i class="grid"></i>Transparente</button>
+            <button data-bg="green"><i class="green"></i>Verde</button>
+            <button data-bg="tide"><i class="tide"></i>Maré</button>
+            <button data-bg="dusk"><i class="dusk"></i>Poente</button>
+          </div>
+          <div class="row">
+            <button data-bg="color">Cor sólida</button
+            ><input id="color" type="color" aria-label="Escolher cor" />
+          </div>
+          <input id="cover" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+          <button class="full" id="addBg">Carregar imagem de fundo</button
+          ><small>Imagens 3×4 ficam só na miniatura.</small>
+          <div class="row">
+            <button class="link" id="repeatBg" data-bg="image" hidden>Usar minha imagem</button
+            ><button class="link" id="delBg" hidden>Excluir imagem</button>
+          </div>
+        </section>
+        <section id="settings" hidden>
+          <label for="zoom">Zoom <output id="zoomOut"></output></label
+          ><input type="range" id="zoom" min=".5" max="2" step=".01" />
+          <label for="x">Horizontal <output id="xOut"></output></label
+          ><input type="range" id="x" min="-1" max="1" step=".01" />
+          <label for="y">Vertical <output id="yOut"></output></label
+          ><input type="range" id="y" min="-1" max="1" step=".01" />
+          <label for="light">Iluminação <output id="lightOut"></output></label
+          ><input type="range" id="light" min=".15" max="2.5" step=".05" />
+          <label class="check"><input type="checkbox" id="mirror" /> Espelhar personagem</label>
+          <button class="link" id="reset">Restaurar ajustes e fundo</button>
+        </section>
+        <footer>
+          <label class="check"
+            ><input type="checkbox" id="lite" />Modo leve <small>Até 20 FPS</small></label
+          >
+          <button id="hide" class="full outline">Ocultar painel</button>
+          <small>Dois cliques na cena reabrem o painel.</small>
+        </footer>
+      </aside>
+    </div>
+  </body>
+</html>

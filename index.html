@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0c1220" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' blob:; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'"
+    />
+    <title>FaceAvatar • Seu personagem no OBS</title>
+    <link rel="stylesheet" href="./styles/app.css" />
+    <script type="module" src="./index.js"></script>
+  </head>
+  <body class="home">
+    <header>
+      <div class="brand"><i class="mark"></i>FaceAvatar</div>
+      <a class="link" href="./phone.html">Abrir no celular</a>
+    </header>
+    <main class="start">
+      <article>
+        <span class="eyebrow">Câmera do celular + OBS Studio</span>
+        <h1>
+          Seu avatar<br />
+          <em>ao vivo.</em>
+        </h1>
+        <p>Controle o rosto do seu personagem 3D com o celular. A imagem da câmera fica no aparelho.</p>
+        <ol class="steps">
+          <li>
+            <span>1</span>
+            <div>Copie a URL e cole na <b>Fonte de Navegador</b> do OBS. Use 1280 × 720 e 30 FPS.</div>
+          </li>
+          <li>
+            <span>2</span>
+            <div>
+              Clique em <b>Interagir</b> e dê dois cliques na cena. Carregue seu VRM ou use o Nilo.
+            </div>
+          </li>
+          <li>
+            <span>3</span>
+            <div>
+              No mesmo Wi-Fi, leia o QR com o celular. Toque em <b>Conectar</b> e depois em
+              <b>Calibrar</b>.
+            </div>
+          </li>
+        </ol>
+        <div class="actions">
+          <button class="primary" id="copy">Copiar URL do OBS</button
+          ><a class="button outline" href="./obs.html">Testar aqui</a>
+        </div>
+        <input readonly id="address" aria-label="URL da fonte do OBS" />
+        <small role="status" id="hint">O OBS mantém seus próprios ajustes e arquivos.</small>
+      </article>
+      <figure>
+        <div class="halo"></div>
+        <canvas id="demo" aria-label="Nilo, personagem de demonstração em 3D"></canvas>
+        <figcaption><b>Nilo</b><span>VRM 1.0</span></figcaption>
+        <p class="alert" id="notice" hidden></p>
+      </figure>
+    </main>
+    <footer><span>FaceAvatar 1.0</span><a href="./LICENCAS.txt">Licenças</a></footer>
+  </body>
+</html>
