@@ -1,0 +1,6 @@
+Nilo, versão 1.0. Modelo original do Projeto FaceAvatar, 2026.
+Autoriza-se a todos o uso pessoal e comercial, modificação e redistribuição
+do modelo e de versões modificadas, sem exigência de crédito nem de pagamento.
+São mantidas as permissões registradas nos metadados VRM 1.0 do arquivo.
+Termos do formato em https://vrm.dev/licenses/1.0/
+O gerador em scripts/example.mjs é distribuído sob a licença MIT do projeto.

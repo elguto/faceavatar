@@ -1,0 +1,13 @@
+/* Dois fundos originais feitos com gradientes. Não há download externo. */
+.tide {
+  background-image:
+    radial-gradient(ellipse at 20% 15%, #32d8b05c, transparent 55%),
+    radial-gradient(ellipse at 80% 100%, #157b98ab, transparent 60%),
+    linear-gradient(145deg, #073242, #101831 65%, #1e3857);
+}
+.dusk {
+  background-image:
+    radial-gradient(ellipse at 40% 115%, #fc996c, transparent 60%),
+    radial-gradient(ellipse at 98% 24%, #ef77994f, transparent 45%),
+    linear-gradient(165deg, #202049, #743c7c 65%, #ce6d77);
+}
